@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Para Emy</title>
+<meta name="claude:search" content="Una tarjeta navideña interactiva que cuenta una leyenda de terror corta, párrafo por párrafo, sobre una muñeca de porcelana y un amigo secreto. Pantalla oscura con nieve, texto que aparece letra por letra y sonidos generados. Termina con un susto sorpresa y luego un saludo de Feliz Navidad.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Creepster&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#07090b;--ink:#e9e2d4;--dim:#8d8577;--red:#b3121c;--gold:#d6b16a}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:19px/1.6 "IM Fell English",Georgia,serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none}
+.scr{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:32px 26px;text-align:center}
+.on{display:flex}
+button{font:inherit;font-size:18px;color:var(--ink);background:transparent;border:1px solid var(--gold);border-radius:40px;padding:14px 34px;min-height:48px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+#snow{position:fixed;inset:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<style>
+#intro h1{font:400 64px/1 Creepster,serif;color:var(--red);letter-spacing:2px;margin:14px 0 6px;text-shadow:0 0 24px #b3121c66}
+#intro .k{color:var(--gold);font-style:italic;font-size:22px}
+#intro p{color:var(--dim);max-width:30ch;margin:18px auto 34px}
+#intro small{display:block;margin-top:22px;color:var(--dim);font-size:15px}
+</style>
+<section id="intro" class="scr on">
+  <div class="k">Para Emy</div>
+  <h1>La muñeca del amigo secreto</h1>
+  <p>Tu amigo secreto te dejó una leyenda. Léela sola, de noche… si te atreves.</p>
+  <button id="go">Abrir la leyenda</button>
+  <small>Sube el volumen</small>
+</section>
+
+<style>
+#story{justify-content:center}
+#txt{max-width:30ch;font-size:23px;min-height:8em;display:flex;align-items:center;justify-content:center}
+#txt.big{font-size:30px;color:#fff}
+#txt.whisper{font-style:italic;color:var(--dim);font-size:21px}
+#next{margin-top:30px;opacity:0;transition:opacity .6s;border-color:#ffffff33;color:var(--dim)}
+#next.show{opacity:1}
+#candle{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 110%,#ff9a3c22,transparent 60%);animation:fl 3s infinite}
+@keyframes fl{0%,100%{opacity:.7}40%{opacity:1}60%{opacity:.5}}
+</style>
+<section id="story" class="scr">
+  <div id="candle"></div>
+  <div id="txt"></div>
+  <button id="next">Continuar</button>
+</section>
+
+<style>
+#scare{background:#000;padding:0}
+#scare svg{width:min(100vw,100vh);height:auto;animation:sh .07s infinite}
+#scare.flash{animation:fx .12s infinite}
+@keyframes sh{0%{transform:translate(0,0) scale(1.05)}25%{transform:translate(-9px,6px) scale(1.12)}50%{transform:translate(8px,-7px) scale(1.08)}75%{transform:translate(-6px,-5px) scale(1.15)}100%{transform:translate(5px,8px) scale(1.1)}}
+@keyframes fx{0%,100%{background:#000}50%{background:#5a0006}}
+</style>
+<section id="scare" class="scr">
+<svg viewBox="0 0 400 400" aria-hidden="true">
+  <defs>
+    <radialGradient id="sk" cx="50%" cy="40%" r="60%"><stop offset="0" stop-color="#f4efe6"/><stop offset=".7" stop-color="#cfc6b8"/><stop offset="1" stop-color="#6e6458"/></radialGradient>
+    <radialGradient id="ey" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000"/><stop offset=".8" stop-color="#000"/><stop offset="1" stop-color="#3a0a0a"/></radialGradient>
+  </defs>
+  <path d="M60 170 Q40 40 200 30 Q360 40 340 170 L350 260 Q300 120 200 110 Q100 120 50 260Z" fill="#1a0d08"/>
+  <ellipse cx="200" cy="210" rx="125" ry="150" fill="url(#sk)"/>
+  <path d="M150 60 L170 120 L158 150 L178 190" stroke="#3b3128" stroke-width="3" fill="none"/>
+  <path d="M290 200 L262 228 L270 250" stroke="#3b3128" stroke-width="2.5" fill="none"/>
+  <ellipse cx="148" cy="185" rx="36" ry="44" fill="url(#ey)"/>
+  <ellipse cx="252" cy="185" rx="36" ry="44" fill="url(#ey)"/>
+  <circle cx="152" cy="190" r="5" fill="#ff2a2a"/><circle cx="256" cy="190" r="5" fill="#ff2a2a"/>
+  <path d="M150 230 L160 330" stroke="#000" stroke-width="5" opacity=".7"/>
+  <path d="M250 230 L242 335" stroke="#000" stroke-width="5" opacity=".7"/>
+  <path d="M110 275 Q200 395 290 275 Q200 320 110 275Z" fill="#100000"/>
+  <path d="M120 280 L132 300 L144 290 L156 312 L170 298 L184 318 L200 302 L216 318 L230 298 L244 312 L256 290 L268 300 L280 280" fill="#e8e0cf"/>
+  <ellipse cx="120" cy="245" rx="20" ry="9" fill="#c33" opacity=".35"/><ellipse cx="280" cy="245" rx="20" ry="9" fill="#c33" opacity=".35"/>
+</svg>
+</section>
+
+<style>
+#end{background:radial-gradient(circle at 50% 40%,#123a2e,#05100c)}
+#end .lol{font-size:64px;line-height:1}
+#end h2{font:400 52px/1.05 Creepster,serif;color:var(--red);margin:10px 0 4px}
+#end h3{font-weight:400;font-style:italic;color:var(--gold);font-size:34px;margin:18px 0 8px}
+#end p{max-width:30ch;margin:6px auto;color:var(--ink)}
+#end .sig{margin-top:18px;color:var(--gold)}
+#end button{margin-top:30px;border-color:#ffffff44;color:var(--dim);font-size:16px}
+</style>
+<section id="end" class="scr">
+  <div class="lol">😂</div>
+  <h2>¡Te asusté!</h2>
+  <p>Tranquila, Emy. La muñeca no existe… creo.</p>
+  <h3>¡Feliz Navidad!</h3>
+  <p>Que esta Navidad te llene de alegría (y de valentía).</p>
+  <p class="sig">— Tu Amigo Secreto 🎁</p>
+  <button id="again">Ver otra vez (si te atreves)</button>
+</section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const story=[
+ ["Hace muchos años, en una oficina de Ambato, organizaron un amigo secreto… igual que este."],
+ ["A una mujer llamada Rosa le tocó un regalo sin nombre: una caja vieja, envuelta en papel rojo, con un lazo negro."],
+ ["Nadie admitió haberla enviado."],
+ ["Dentro había una muñeca de porcelana con vestido navideño… y una nota: «Ahora me toca a mí escoger»."],
+ ["Esa noche, Rosa escuchó pasos pequeños en el pasillo.","",1],
+ ["tac…   tac…   tac…","whisper",1],
+ ["A la mañana siguiente, Rosa ya no estaba. Solo quedó la muñeca, sentada en su cama… sonriendo."],
+ ["Desde entonces, cada diciembre, la muñeca busca a alguien nuevo en el amigo secreto."],
+ ["Y este año… eligió tu nombre, Emy.","big"],
+ ["No mires atrás.","big"],
+ ["Ya está detrás de ti.","whisper",0,1]
+];
+let A,drone,i=0,typing=false;
+function ctx(){if(!A){A=new (window.AudioContext||window.webkitAudioContext)()}A.resume&&A.resume();return A}
+function startDrone(){try{const a=ctx(),g=a.createGain();g.gain.value=0;g.connect(a.destination);
+ [55,58.3,82.4].forEach(f=>{const o=a.createOscillator();o.type='sine';o.frequency.value=f;o.connect(g);o.start()});
+ g.gain.linearRampToValueAtTime(.12,a.currentTime+4);drone=g}catch(e){}}
+function steps(){try{const a=ctx();for(let k=0;k<3;k++){const t=a.currentTime+.3+k*.9,o=a.createOscillator(),g=a.createGain();
+ o.type='triangle';o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(40,t+.15);
+ g.gain.setValueAtTime(.6,t);g.gain.exponentialRampToValueAtTime(.001,t+.2);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.25)}}catch(e){}}
+function scream(){try{const a=ctx(),t=a.currentTime,out=a.createGain();out.gain.setValueAtTime(1,t);out.gain.linearRampToValueAtTime(0,t+1.9);
+ const comp=a.createDynamicsCompressor();out.connect(comp);comp.connect(a.destination);
+ const len=a.sampleRate*2,b=a.createBuffer(1,len,a.sampleRate),d=b.getChannelData(0);for(let k=0;k<len;k++)d[k]=Math.random()*2-1;
+ const n=a.createBufferSource();n.buffer=b;const bp=a.createBiquadFilter();bp.type='bandpass';bp.Q.value=3;bp.frequency.setValueAtTime(900,t);bp.frequency.linearRampToValueAtTime(2600,t+1.5);
+ n.connect(bp);bp.connect(out);n.start(t);
+ [520,560,1040,1130].forEach(f=>{const o=a.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(f*2.3,t+.4);o.frequency.linearRampToValueAtTime(f*1.6,t+1.8);
+  const lfo=a.createOscillator(),lg=a.createGain();lfo.frequency.value=13;lg.gain.value=f*.08;lfo.connect(lg);lg.connect(o.frequency);lfo.start(t);
+  const g=a.createGain();g.gain.value=.22;o.connect(g);g.connect(out);o.start(t);o.stop(t+2)})}catch(e){}}
+function show(id){document.querySelectorAll('.scr').forEach(s=>s.classList.toggle('on',s.id===id))}
+function type(s,cls,cb){const el=$('txt');el.className=cls||'';el.textContent='';typing=true;let k=0;
+ const sp=cls==='whisper'?90:38;(function tick(){el.textContent=s.slice(0,++k);if(k<s.length)setTimeout(tick,s[k-1]==='…'?260:sp);else{typing=false;cb&&cb()}})()}
+function step(){const n=$('next');n.classList.remove('show');const [s,cls,st,fin]=story[i];if(st)steps();
+ type(s,cls,()=>{if(fin){setTimeout(boo,2300)}else setTimeout(()=>n.classList.add('show'),400)})}
+function boo(){if(drone)try{drone.gain.cancelScheduledValues(A.currentTime);drone.gain.setValueAtTime(0,A.currentTime)}catch(e){}
+ $('txt').textContent='';setTimeout(()=>{show('scare');$('scare').classList.add('flash');scream();try{navigator.vibrate&&navigator.vibrate([400,80,400,80,600])}catch(e){}
+ setTimeout(()=>{$('scare').classList.remove('flash');show('end')},2000)},900)}
+$('go').onclick=()=>{ctx();startDrone();show('story');i=0;step()};
+$('next').onclick=()=>{if(typing)return;i++;if(i<story.length)step()};
+$('again').onclick=()=>{show('intro')};
+// snow
+const cv=$('snow'),c=cv.getContext('2d');let F=[];
+function rs(){cv.width=innerWidth;cv.height=innerHeight;F=Array.from({length:70},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2+.5,v:Math.random()*.6+.2}))}
+rs();addEventListener('resize',rs);
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function f(){c.clearRect(0,0,cv.width,cv.height);c.fillStyle='rgba(255,255,255,.55)';
+ for(const p of F){if(!still){p.y+=p.v;p.x+=Math.sin(p.y/40)*.3;if(p.y>cv.height){p.y=-4;p.x=Math.random()*cv.width}}c.beginPath();c.arc(p.x,p.y,p.r,0,7);c.fill()}
+ requestAnimationFrame(f)})();
+}
+</script>
+</body>
+</html>
